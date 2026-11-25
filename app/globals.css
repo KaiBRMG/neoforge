@@ -1,26 +1,253 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ground: #1b1d24;
+  --bone: #f8f7f4;
+  --bone-muted: #a9a69e;
+  --forge: #f0783a;
+  --rule: color-mix(in oklab, var(--bone) 34%, var(--ground));
+
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ground: var(--ground);
+  --color-bone: var(--bone);
+  --color-forge: var(--forge);
+  --font-mono: var(--font-martian), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--ground);
+  scrollbar-color: var(--rule) var(--ground);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ground);
+  color: var(--bone);
+  font-family: var(--font-martian), ui-monospace, monospace;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--forge);
+  color: var(--ground);
+}
+
+/* ---------- Holding page ---------- */
+
+.holding {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(4rem, 12vh, 8rem) var(--gutter) clamp(5rem, 12vh, 7rem);
+  overflow: hidden;
+}
+
+.forge-field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* The stage reserves the logo's exact footprint; the canvas paints into it. */
+.forge-stage {
+  position: relative;
+  width: min(84vw, 1180px);
+  aspect-ratio: 321 / 44;
+}
+
+.forge-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.js .forge-stage img {
+  opacity: 0;
+  animation: logo-fallback 0.4s var(--ease-out) 2.5s forwards;
+}
+
+.forge-stage[data-ready] img {
+  display: none;
+}
+
+@keyframes logo-fallback {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 719px) {
+  .forge-stage {
+    width: min(100%, 26rem);
+    aspect-ratio: 230 / 103.6;
+  }
+}
+
+.holding-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.75rem, 4vh, 2.5rem);
+  margin-top: clamp(2.75rem, 8vh, 5rem);
+  text-align: center;
+}
+
+.holding-title {
+  font-size: clamp(1.5rem, 1rem + 2.6vw, 3.25rem);
+  font-weight: 500;
+  font-stretch: 112.5%;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.9em;
+  margin-left: 0.18em;
+  vertical-align: -0.06em;
+  background: var(--forge);
+  animation: cursor-blink 1.1s steps(1, end) infinite;
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.contact {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9em;
+  padding: 0.95em 1.5em;
+  color: var(--bone);
+  font-size: clamp(0.8125rem, 0.75rem + 0.3vw, 0.9375rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  background: transparent;
+  transition:
+    background-color 0.25s var(--ease-out),
+    color 0.25s var(--ease-out);
+}
+
+/* Square brackets close the cell on either side. */
+.contact::before,
+.contact::after {
+  content: "";
+  position: absolute;
+  inset-block: -1px;
+  width: 0.6em;
+  border: 1.5px solid var(--bone);
+  transition: border-color 0.25s var(--ease-out);
+}
+
+.contact::before {
+  left: 0;
+  border-right: 0;
+}
+
+.contact::after {
+  right: 0;
+  border-left: 0;
+}
+
+.contact-prompt {
+  color: var(--forge);
+  transition: color 0.25s var(--ease-out);
+}
+
+.contact-arrow {
+  width: 1.1em;
+  height: 1.1em;
+  transition: transform 0.35s var(--ease-out);
+}
+
+/* Inked cell: a dense dot screen, like the glyph ramp's top step. */
+.contact:focus-visible {
+  background:
+    radial-gradient(circle, var(--ground) 0.55px, transparent 0.9px) 0 0 / 3px 3px,
+    var(--bone);
+  color: var(--ground);
+  outline: 2px solid var(--forge);
+  outline-offset: 5px;
+}
+
+.contact:focus-visible .contact-prompt {
+  color: var(--ground);
+}
+
+.contact:focus-visible .contact-arrow {
+  transform: translateX(0.25em);
+}
+
+@media (hover: hover) {
+  .contact:hover {
+    background:
+      radial-gradient(circle, var(--ground) 0.55px, transparent 0.9px) 0 0 / 3px 3px,
+      var(--bone);
+    color: var(--ground);
+  }
+
+  .contact:hover .contact-prompt {
+    color: var(--ground);
+  }
+
+  .contact:hover .contact-arrow {
+    transform: translateX(0.25em);
+  }
+}
+
+.contact:active {
+  background:
+    radial-gradient(circle, var(--ground) 0.55px, transparent 0.9px) 0 0 / 3px 3px,
+    var(--forge);
+  color: var(--ground);
+}
+
+.contact:active::before,
+.contact:active::after {
+  border-color: var(--forge);
+}
+
+.holding-foot {
+  position: absolute;
+  inset: auto var(--gutter) clamp(1rem, 3vh, 1.75rem);
+  display: flex;
+  justify-content: center;
+  color: var(--bone-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+
+  .contact,
+  .contact::before,
+  .contact::after,
+  .contact-prompt,
+  .contact-arrow {
+    transition: none;
+  }
 }

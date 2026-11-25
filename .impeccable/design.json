@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-25T00:00:00Z",
+  "title": "Design System: NEOFORGE",
+  "extensions": {
+    "colorMeta": {
+      "ground": { "role": "neutral", "displayName": "Forge Charcoal", "canonical": "#1b1d24", "tonalRamp": ["oklch(15% 0.012 275)", "oklch(22.6% 0.013 275)", "oklch(32% 0.013 275)", "oklch(44% 0.012 275)", "oklch(56% 0.01 275)", "oklch(68% 0.008 275)", "oklch(82% 0.005 275)", "oklch(95% 0.002 275)"] },
+      "bone": { "role": "neutral", "displayName": "Bone Ink", "canonical": "#f8f7f4", "tonalRamp": ["oklch(15% 0.003 85)", "oklch(28% 0.004 85)", "oklch(42% 0.005 85)", "oklch(56% 0.006 85)", "oklch(70% 0.006 85)", "oklch(82% 0.005 85)", "oklch(91% 0.004 85)", "oklch(97.5% 0.004 85)"] },
+      "bone-muted": { "role": "neutral", "displayName": "Ash", "canonical": "#a9a69e", "tonalRamp": ["oklch(15% 0.005 85)", "oklch(28% 0.008 85)", "oklch(42% 0.01 85)", "oklch(56% 0.012 85)", "oklch(71.5% 0.012 85)", "oklch(80% 0.01 85)", "oklch(88% 0.007 85)", "oklch(95% 0.004 85)"] },
+      "forge": { "role": "primary", "displayName": "Forge Orange", "canonical": "#f0783a", "tonalRamp": ["oklch(15% 0.04 45)", "oklch(28% 0.08 45)", "oklch(42% 0.12 45)", "oklch(56% 0.15 45)", "oklch(70% 0.165 45)", "oklch(80% 0.11 50)", "oklch(88% 0.07 55)", "oklch(95% 0.03 60)"] },
+      "hot-spark": { "role": "secondary", "displayName": "Hot Spark", "canonical": "#ffdeba", "tonalRamp": ["oklch(15% 0.02 70)", "oklch(28% 0.04 70)", "oklch(42% 0.06 70)", "oklch(56% 0.08 70)", "oklch(70% 0.08 70)", "oklch(82% 0.07 70)", "oklch(92.5% 0.06 70)", "oklch(97% 0.025 70)"] },
+      "substrate": { "role": "neutral", "displayName": "Substrate Period", "canonical": "rgba(248, 247, 244, 0.1)" },
+      "rule": { "role": "neutral", "displayName": "Cooled Rule", "canonical": "color-mix(in oklab, #f8f7f4 34%, #1b1d24)" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The one headline, stretched on the wdth axis, ending in the forge block cursor." },
+      "label": { "displayName": "Label", "purpose": "The contact cell's address." },
+      "caption": { "displayName": "Caption", "purpose": "The footer mark, in Ash." },
+      "glyph": { "displayName": "Glyph", "purpose": "Drawing type for the canvas field only; size derived from rows per cap (11 wide, 6.5 stacked), clamped 5.5px to 14px, cell height 1.05 x size, cell width the advance of '@' at 700." }
+    },
+    "glyphGrid": {
+      "densityRamp": " .:-=+*#%@",
+      "sparkRamp": ".'+*@",
+      "glowRamp": ".:+*",
+      "weight": 700,
+      "lineHeight": 1.05,
+      "rowsPerCap": 11,
+      "rowsPerCapStacked": 6.5,
+      "capUnits": 24,
+      "minGlyphPx": 5.5,
+      "maxGlyphPx": 14,
+      "coverageCurve": "level = round(coverage^0.75 * 9), minus a 0-2 grain on interiors above 0.9 coverage",
+      "stackedMarkScale": 1.4,
+      "stackedGapUnits": 16
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "All interface transitions." },
+      { "name": "ui-color", "value": "0.25s", "purpose": "Contact cell background, text and bracket colour." },
+      { "name": "ui-nudge", "value": "0.35s", "purpose": "Contact arrow slide of 0.25em." },
+      { "name": "cursor-blink", "value": "1.1s steps(1, end) infinite", "purpose": "Block cursor; hard step, no fade." },
+      { "name": "forge-in", "value": "0.15s delay, 0.55s left-to-right sweep, up to 0.45s scatter, 0.5s per-cell cool, quartic ease-out", "purpose": "The single entrance of the glyph logo." },
+      { "name": "strike", "value": "first as the forge-in settles, then every 5.2-8.4s; 16-29 sparks", "purpose": "Periodic hammer strike on the anvil." },
+      { "name": "heat-decay", "value": "x0.9 per frame at 60fps", "purpose": "Cooling of pointer and spark heat." },
+      { "name": "reduced-motion", "value": "settled frame painted once; no forge-in, strikes, pointer heat, cursor blink or UI transitions", "purpose": "prefers-reduced-motion: reduce, honoured live." }
+    ],
+    "breakpoints": [
+      { "name": "stacked", "value": "max-width: 719px (or stage aspect under 4:1)" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Contact Cell",
+      "kind": "button",
+      "refersTo": "contact-cell",
+      "description": "The bracketed primary action; inks in with a halftone dot screen on hover and focus, turns forge when pressed.",
+      "html": "<a class=\"ds-contact\" href=\"#\"><span class=\"ds-contact-prompt\" aria-hidden=\"true\">&gt;</span><span>hello@example.com</span><svg class=\"ds-contact-arrow\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 8h11M9 4l4 4-4 4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\"/></svg></a>",
+      "css": ".ds-contact { position: relative; display: inline-flex; align-items: center; gap: 0.9em; padding: 0.95em 1.5em; color: #f8f7f4; font-family: 'Martian Mono', ui-monospace, monospace; font-size: 0.9375rem; font-weight: 500; letter-spacing: 0.02em; text-decoration: none; background: transparent; transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-contact::before, .ds-contact::after { content: ''; position: absolute; top: -1px; bottom: -1px; width: 0.6em; border: 1.5px solid #f8f7f4; transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-contact::before { left: 0; border-right: 0; } .ds-contact::after { right: 0; border-left: 0; } .ds-contact-prompt { color: #f0783a; transition: color 0.25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-contact-arrow { width: 1.1em; height: 1.1em; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-contact:hover, .ds-contact:focus-visible { background: radial-gradient(circle, #1b1d24 0.55px, transparent 0.9px) 0 0 / 3px 3px, #f8f7f4; color: #1b1d24; } .ds-contact:focus-visible { outline: 2px solid #f0783a; outline-offset: 5px; } .ds-contact:hover .ds-contact-prompt, .ds-contact:focus-visible .ds-contact-prompt { color: #1b1d24; } .ds-contact:hover .ds-contact-arrow, .ds-contact:focus-visible .ds-contact-arrow { transform: translateX(0.25em); } .ds-contact:active { background: radial-gradient(circle, #1b1d24 0.55px, transparent 0.9px) 0 0 / 3px 3px, #f0783a; color: #1b1d24; } .ds-contact:active::before, .ds-contact:active::after { border-color: #f0783a; } @media (prefers-reduced-motion: reduce) { .ds-contact, .ds-contact::before, .ds-contact::after, .ds-contact-prompt, .ds-contact-arrow { transition: none; } }"
+    },
+    {
+      "name": "Headline with Block Cursor",
+      "kind": "custom",
+      "refersTo": "headline",
+      "description": "The display line in bone, ending in a forge block cursor with a hard-step blink.",
+      "html": "<h1 class=\"ds-headline\">Good things are coming<span class=\"ds-cursor\" aria-hidden=\"true\"></span></h1>",
+      "css": ".ds-headline { margin: 0; color: #f8f7f4; font-family: 'Martian Mono', ui-monospace, monospace; font-size: clamp(1.5rem, 1rem + 2.6vw, 3.25rem); font-weight: 500; font-stretch: 112.5%; line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance; } .ds-cursor { display: inline-block; width: 0.55em; height: 0.9em; margin-left: 0.18em; vertical-align: -0.06em; background: #f0783a; animation: ds-blink 1.1s steps(1, end) infinite; } @keyframes ds-blink { 50% { opacity: 0; } } @media (prefers-reduced-motion: reduce) { .ds-cursor { animation: none; } }"
+    },
+    {
+      "name": "Footer Mark",
+      "kind": "custom",
+      "refersTo": "footer-mark",
+      "description": "The quiet bottom-edge mark in Ash.",
+      "html": "<p class=\"ds-foot\">© NEOFORGE</p>",
+      "css": ".ds-foot { margin: 0; color: #a9a69e; font-family: 'Martian Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.08em; }"
+    },
+    {
+      "name": "Glyph Field Swatch",
+      "kind": "custom",
+      "description": "A static sample of the field: substrate periods, a warming glow and the density ramp in both inks, at weight 700 and a 1.05 line. The live field is a canvas render.",
+      "html": "<pre class=\"ds-field\"><span class=\"ds-sub\">. . . . . . . . . . . .</span>\n<span class=\"ds-glow\">. : + * * + : .</span>\n<span class=\"ds-bone\"> .:-=+*#%@</span>\n<span class=\"ds-forge\"> .:-=+*#%@</span>\n<span class=\"ds-hot\">.'+*@</span></pre>",
+      "css": ".ds-field { margin: 0; padding: 12px 16px; background: #1b1d24; font-family: 'Martian Mono', ui-monospace, monospace; font-size: 14px; font-weight: 700; line-height: 1.05; } .ds-sub { color: rgba(248, 247, 244, 0.1); } .ds-glow { color: color-mix(in srgb, #f0783a 45%, #1b1d24); } .ds-bone { color: #f8f7f4; } .ds-forge { color: #f0783a; } .ds-hot { color: #ffdeba; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Glyph Forge",
+    "overview": "The identity is struck in text. The real NEOFORGE lockup is rendered live as a density field of monospace glyphs on a charcoal ground, so the page shows \"we build with code\" without stating it. The world grew from the catalog world medium-native-ascii-live-scene-render (\"Glyph Forge\"), which the user chose in the direction round. Everything visible belongs to one material: characters on a fixed cell grid, inked in bone or forge orange, with tone carried by how dense the glyph is rather than by gradients, images or shadows.\n\nThe page is sparse and dark. A faint period sits in every cell of the viewport as a phosphor substrate. It warms into a standing forge glow around the anvil, rises in density and heat under the pointer, and takes sparks from a periodic hammer strike. The type around the render speaks the same voice: Martian Mono only, with the display line stretched on the width axis and a blinking forge-orange block cursor. Controls are square bracketed cells that ink in with a halftone dot screen when engaged.\n\nMotion follows one grammar: a single forge-in, then a quiet idle broken only by occasional strikes and the visitor's own heat. Reduced motion paints the settled state once and stops.",
+    "keyCharacteristics": [
+      "One typeface, Martian Mono, for every role, including the glyphs the logo is drawn in.",
+      "Tone by glyph density on the ramp ` .:-=+*#%@`, never by gradient fills.",
+      "A two-ink palette (bone, forge) on charcoal, with a hot spark tint reserved for heat.",
+      "Square, bracketed, unrounded controls that ink in on hover and focus.",
+      "One forge-in, then idle; a static settled frame under reduced motion."
+    ],
+    "rules": [
+      { "name": "The Two Inks Rule", "body": "Glyphs are inked in bone or forge. Every intermediate colour is a mix along ground to forge, forge to hot spark, or bone to forge, driven by heat; no third hue enters the field.", "section": "colors" },
+      { "name": "The Heat Scale Rule", "body": "Forge marks heat, action and live state: the anvil, the struck or touched cell, the prompt and cursor, focus and the pressed control. Heat from strikes and the pointer rises and cools back on its own; forge is not a decorative accent for headings or body copy.", "section": "colors" },
+      { "name": "The One Voice Rule", "body": "Martian Mono is the only face. Hierarchy comes from size, the width axis and weight, not from a second family.", "section": "typography" },
+      { "name": "The Rows-per-Cap Rule", "body": "Glyph size is derived from the logo, not chosen: the wordmark's cap height (24 logo units) is divided into 11 glyph rows on wide screens and 6.5 rows in the stacked phone layout, at a 1.05 line, clamped to 5.5px to 14px. The cell width is the measured advance of `@` at weight 700.", "section": "typography" },
+      { "name": "The Cell Grid Rule", "body": "The canvas is one uniform cell grid across the whole viewport; the logo, substrate, glow, heat and sparks all snap to it. Nothing in the field is drawn off-grid.", "section": "layout" },
+      { "name": "The Density Is Depth Rule", "body": "To make something read as more present, raise its glyph density or its heat. Never add a shadow or blur.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** draw any new imagery as glyphs on the shared cell grid, at weight 700 and a 1.05 line, toned by the ramp ` .:-=+*#%@`.",
+      "**Do** derive glyph size from the thing being drawn (rows per cap), clamped to 5.5px to 14px.",
+      "**Do** keep every interface control square and bracketed, inking in with the dot screen on hover and focus and turning forge when pressed.",
+      "**Do** reserve forge orange for heat, action and focus, and hot spark for the moment something is hottest.",
+      "**Do** keep motion to one forge-in and a quiet idle (the cursor's hard-step blink is the one standing loop), and give every animated element a settled static state under reduced motion."
+    ],
+    "donts": [
+      "**Don't** introduce a second typeface; Martian Mono carries every role.",
+      "**Don't** add border radius, box-shadows or CSS blur glows in the interface; depth and glow are made of glyph density and warmth.",
+      "**Don't** tone the field with CSS gradients or images where glyph density can carry it.",
+      "**Don't** treat the `>` prompt as licence for character icons in general; it is the terminal prompt, and icons stay inline SVG.",
+      "**Don't** run a continuous ambient loop in the field; after the forge-in it moves only on a strike or under the visitor's pointer."
+    ]
+  }
+}
