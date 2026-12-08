@@ -28,9 +28,11 @@ const STACK_MARK_SCALE = 1.4;
 const STACK_GAP = 16;
 const CAP_UNITS = 24;
 const ROWS_PER_CAP = 11;
-/** Phones get fewer, larger glyphs so each one still reads as a character. */
-const ROWS_PER_CAP_STACKED = 6.5;
+/** Phones get a whole number of rows per cap, so letter edges land on cell edges. */
+const ROWS_PER_CAP_STACKED = 7;
+const CAP_TOP = 1; // units from WORD.y down to the top of the capitals
 const MIN_GLYPH = 5.5;
+const MIN_GLYPH_STACKED = 4.75;
 const LINE = 1.05; // cell height as a multiple of the glyph size
 const WEIGHT = 700;
 
@@ -112,14 +114,19 @@ export function GlyphForge() {
       const H = hostRect.height;
       if (W === 0 || H === 0 || rect.width === 0) return;
 
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 3);
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
 
       const stacked = rect.width / rect.height < 4;
       const unit = stacked ? rect.width / WORD.w : rect.width / LOCKUP.w;
       const cap = CAP_UNITS * unit;
-      const fs = Math.min(14, Math.max(MIN_GLYPH, cap / ((stacked ? ROWS_PER_CAP_STACKED : ROWS_PER_CAP) * LINE)));
+      // Stacked uses fewer rows on narrow screens rather than letting a cap straddle cells.
+      const rowsPerCap = stacked
+        ? Math.min(ROWS_PER_CAP_STACKED, Math.floor(cap / (MIN_GLYPH_STACKED * LINE)))
+        : ROWS_PER_CAP;
+      const minGlyph = stacked ? MIN_GLYPH_STACKED : MIN_GLYPH;
+      const fs = Math.min(14, Math.max(minGlyph, cap / (rowsPerCap * LINE)));
 
       ctx!.font = `${WEIGHT} ${fs}px ${family}`;
       const cw = ctx!.measureText("@").width || fs * 0.62;
@@ -151,7 +158,10 @@ export function GlyphForge() {
         const markW = MARK.w * STACK_MARK_SCALE * unit;
         const markH = MARK.h * STACK_MARK_SCALE * unit;
         blit(MARK, (rect.width - markW) / 2, 0, markW, markH);
-        blit(WORD, 0, markH + STACK_GAP * unit, WORD.w * unit, WORD.h * unit);
+        // Nudge the wordmark so its cap top sits exactly on a row boundary.
+        const capTop = oy + markH + (STACK_GAP + CAP_TOP) * unit;
+        const snap = Math.round(capTop / ch) * ch - capTop;
+        blit(WORD, 0, markH + STACK_GAP * unit + snap, WORD.w * unit, WORD.h * unit);
       } else {
         blit(LOCKUP, 0, 0, rect.width, rect.height);
       }
@@ -186,8 +196,10 @@ export function GlyphForge() {
           if (cov < 0.05) continue;
           const i = r * cols + c;
           // Solid interiors carry a grain of the ramp's top three steps, so tone is never binary.
-          const grain = cov > 0.9 ? ((i * 2246822519) >>> 0) % 3 : 0;
-          level[i] = Math.max(1, Math.min(9, Math.round(Math.pow(cov, 0.75) * 9) - grain));
+          // The small stacked grid trades that for crisp edges: faint cells drop, the rest ink heavily.
+          if (stacked && cov < 0.3) continue;
+          const grain = cov > 0.9 ? ((i * 2246822519) >>> 0) % (stacked ? 2 : 3) : 0;
+          level[i] = Math.max(1, Math.min(9, Math.round(Math.pow(cov, stacked ? 0.35 : 0.75) * 9) - grain));
           const isForge = (rr - bb) / a > 80;
           ink[i] = isForge ? 2 : 1;
           // Forge sweeps left to right with a scatter of noise.

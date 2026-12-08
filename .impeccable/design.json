@@ -16,7 +16,7 @@
       "display": { "displayName": "Display", "purpose": "The one headline, stretched on the wdth axis, ending in the forge block cursor." },
       "label": { "displayName": "Label", "purpose": "The contact cell's address." },
       "caption": { "displayName": "Caption", "purpose": "The footer mark, in Ash." },
-      "glyph": { "displayName": "Glyph", "purpose": "Drawing type for the canvas field only; size derived from rows per cap (11 wide, 6.5 stacked), clamped 5.5px to 14px, cell height 1.05 x size, cell width the advance of '@' at 700." }
+      "glyph": { "displayName": "Glyph", "purpose": "Drawing type for the canvas field only; size derived from rows per cap (11 wide; 7 stacked, 6 or 5 when narrow), floor 5.5px wide and 4.75px stacked, max 14px, cell height 1.05 x size, cell width the advance of '@' at 700." }
     },
     "glyphGrid": {
       "densityRamp": " .:-=+*#%@",
@@ -25,11 +25,12 @@
       "weight": 700,
       "lineHeight": 1.05,
       "rowsPerCap": 11,
-      "rowsPerCapStacked": 6.5,
+      "rowsPerCapStacked": 7,
       "capUnits": 24,
       "minGlyphPx": 5.5,
+      "minGlyphPxStacked": 4.75,
       "maxGlyphPx": 14,
-      "coverageCurve": "level = round(coverage^0.75 * 9), minus a 0-2 grain on interiors above 0.9 coverage",
+      "coverageCurve": "level = round(coverage^0.75 * 9), minus a 0-2 grain on interiors above 0.9 coverage; stacked: skip coverage below 0.3, round(coverage^0.35 * 9), 0-1 grain",
       "stackedMarkScale": 1.4,
       "stackedGapUnits": 16
     },
@@ -70,7 +71,7 @@
       "kind": "custom",
       "refersTo": "footer-mark",
       "description": "The quiet bottom-edge mark in Ash.",
-      "html": "<p class=\"ds-foot\">© NEOFORGE</p>",
+      "html": "<p class=\"ds-foot\">© NEOFORGE (PTY) LTD</p>",
       "css": ".ds-foot { margin: 0; color: #a9a69e; font-family: 'Martian Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.08em; }"
     },
     {
@@ -95,13 +96,13 @@
       { "name": "The Two Inks Rule", "body": "Glyphs are inked in bone or forge. Every intermediate colour is a mix along ground to forge, forge to hot spark, or bone to forge, driven by heat; no third hue enters the field.", "section": "colors" },
       { "name": "The Heat Scale Rule", "body": "Forge marks heat, action and live state: the anvil, the struck or touched cell, the prompt and cursor, focus and the pressed control. Heat from strikes and the pointer rises and cools back on its own; forge is not a decorative accent for headings or body copy.", "section": "colors" },
       { "name": "The One Voice Rule", "body": "Martian Mono is the only face. Hierarchy comes from size, the width axis and weight, not from a second family.", "section": "typography" },
-      { "name": "The Rows-per-Cap Rule", "body": "Glyph size is derived from the logo, not chosen: the wordmark's cap height (24 logo units) is divided into 11 glyph rows on wide screens and 6.5 rows in the stacked phone layout, at a 1.05 line, clamped to 5.5px to 14px. The cell width is the measured advance of `@` at weight 700.", "section": "typography" },
+      { "name": "The Rows-per-Cap Rule", "body": "Glyph size is derived from the logo, not chosen: the wordmark's cap height (24 logo units) is divided into 11 glyph rows on wide screens and 7 rows in the stacked phone layout (6 or 5 on narrow screens, where 7 would need glyphs under 4.75px), at a 1.05 line, capped at 14px with a floor of 5.5px wide and 4.75px stacked. Stacked rows are whole numbers and the cap top snaps to a row boundary. The cell width is the measured advance of `@` at weight 700.", "section": "typography" },
       { "name": "The Cell Grid Rule", "body": "The canvas is one uniform cell grid across the whole viewport; the logo, substrate, glow, heat and sparks all snap to it. Nothing in the field is drawn off-grid.", "section": "layout" },
       { "name": "The Density Is Depth Rule", "body": "To make something read as more present, raise its glyph density or its heat. Never add a shadow or blur.", "section": "elevation" }
     ],
     "dos": [
       "**Do** draw any new imagery as glyphs on the shared cell grid, at weight 700 and a 1.05 line, toned by the ramp ` .:-=+*#%@`.",
-      "**Do** derive glyph size from the thing being drawn (rows per cap), clamped to 5.5px to 14px.",
+      "**Do** derive glyph size from the thing being drawn (rows per cap), capped at 14px with a floor of 5.5px (4.75px stacked).",
       "**Do** keep every interface control square and bracketed, inking in with the dot screen on hover and focus and turning forge when pressed.",
       "**Do** reserve forge orange for heat, action and focus, and hot spark for the moment something is hottest.",
       "**Do** keep motion to one forge-in and a quiet idle (the cursor's hard-step blink is the one standing loop), and give every animated element a settled static state under reduced motion."

@@ -25,7 +25,7 @@ export default function Home() {
       </div>
 
       <footer className="holding-foot">
-        <p>© NEOFORGE</p>
+        <p>© NEOFORGE (PTY) LTD</p>
       </footer>
     </main>
   );

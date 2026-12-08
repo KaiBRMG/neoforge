@@ -116,18 +116,18 @@ A charcoal-and-bone palette with one hot orange that marks anything forged, heat
 - **Display** (500, clamp(1.5rem, 1rem + 2.6vw, 3.25rem), 1.1, wdth 112.5, -0.03em, balanced wrap): the one headline, "Good things are coming", followed by the forge-orange block cursor (0.55em by 0.9em, steps blink at 1.1s).
 - **Label** (500, clamp(0.8125rem, 0.75rem + 0.3vw, 0.9375rem), 0.02em): the contact cell's address.
 - **Caption** (400, 0.75rem, 0.08em): the footer mark, set in Ash.
-- **Glyph** (700, 5.5px to 14px, cell height 1.05 × size): the drawing type for the canvas field. Never used for reading.
+- **Glyph** (700, 4.75px to 14px, cell height 1.05 × size): the drawing type for the canvas field. Never used for reading.
 
 ### Named Rules
 **The One Voice Rule.** Martian Mono is the only face. Hierarchy comes from size, the width axis and weight, not from a second family.
 
-**The Rows-per-Cap Rule.** Glyph size is derived from the logo, not chosen: the wordmark's cap height (24 logo units) is divided into 11 glyph rows on wide screens and 6.5 rows in the stacked phone layout, at a 1.05 line, clamped to 5.5px to 14px. The cell width is the measured advance of `@` at weight 700.
+**The Rows-per-Cap Rule.** Glyph size is derived from the logo, not chosen: the wordmark's cap height (24 logo units) is divided into 11 glyph rows on wide screens and 7 rows in the stacked phone layout (6 or 5 on narrow screens, where 7 would need glyphs under 4.75px), at a 1.05 line, capped at 14px with a floor of 5.5px wide and 4.75px stacked. Stacked rows are whole numbers and the cap top snaps to a row boundary. The cell width is the measured advance of `@` at weight 700.
 
 ## Layout
 
 A single full-viewport stage (min-height 100svh), centred on both axes, with the glyph canvas absolutely filling it behind the content. The logo stage reserves the lockup's exact footprint: min(84vw, 1180px) wide at the lockup's 321:44 aspect, and the canvas paints the logo into that box so the static SVG fallback and the render occupy identical space.
 
-Below 720px (and whenever the stage's aspect falls under 4:1) the lockup stacks: the mark scales to 1.4× and sits centred over the wordmark with a 16-unit gap, the stage becomes min(100%, 26rem) at 230:103.6, and the glyph grid coarsens to 6.5 rows per cap so each character still reads.
+Below 720px (and whenever the stage's aspect falls under 4:1) the lockup stacks: the mark scales to 1.4× and sits centred over the wordmark with a 16-unit gap, the stage becomes min(100%, 26rem) at 230:103.6, and the glyph grid drops to a whole 7 (6 or 5 on narrow screens) rows per cap, drops cells under 30% coverage and inks the rest heavily so letter edges stay crisp.
 
 Under the stage, the headline and contact cell stack centred with a gap of `copy-gap`, offset from the stage by `stage-to-copy`. The page pads by `page-block-start` and `page-block-end` vertically and `gutter` horizontally. The footer mark is pinned to the bottom edge, inset by `gutter` and clamp(1rem, 3vh, 1.75rem).
 
@@ -159,11 +159,11 @@ Bracketed, square, terminal-like; it inks in when engaged.
 The display line in bone, ending in a forge block cursor that blinks with a hard step (no fade). Reduced motion holds the cursor solid.
 
 ### Footer Mark
-`© NEOFORGE` in the caption style, Ash, centred and pinned to the bottom edge.
+`© NEOFORGE (PTY) LTD` in the caption style, Ash, centred and pinned to the bottom edge.
 
 ### Glyph Forge Field (signature)
 A full-viewport canvas that renders the real logo as glyphs.
-- **Logo cells** use the density ramp ` .:-=+*#%@` (index 0 empty, 9 densest). Coverage maps to a ramp step by coverage^0.75; solid interiors take a grain of the top three steps so tone is never binary. Bone cells come from the brackets and wordmark, forge cells from the anvil.
+- **Logo cells** use the density ramp ` .:-=+*#%@` (index 0 empty, 9 densest). Coverage maps to a ramp step by coverage^0.75; solid interiors take a grain of the top three steps so tone is never binary. The stacked phone grid instead drops cells under 30% coverage, maps by coverage^0.35 and grains only the top two steps. Bone cells come from the brackets and wordmark, forge cells from the anvil.
 - **Substrate:** a `.` in every empty cell at `substrate`, warming near the anvil through the glow ramp `.:+*`, mixed from ground toward forge.
 - **Heat:** the pointer heats a radius of max(70px, 11 cells), raising substrate cells through the main ramp toward forge and logo cells up to two ramp steps and toward hot spark. Heat decays by 0.9 per frame at 60fps.
 - **Sparks** use the ramp `.'+*@`, cooling from hot spark to forge, under gravity, and leave heat in the cells they cross.
@@ -180,7 +180,7 @@ A full-viewport canvas that renders the real logo as glyphs.
 
 ### Do:
 - **Do** draw any new imagery as glyphs on the shared cell grid, at weight 700 and a 1.05 line, toned by the ramp ` .:-=+*#%@`.
-- **Do** derive glyph size from the thing being drawn (rows per cap), clamped to 5.5px to 14px.
+- **Do** derive glyph size from the thing being drawn (rows per cap), capped at 14px with a floor of 5.5px (4.75px stacked).
 - **Do** keep every interface control square and bracketed, inking in with the dot screen on hover and focus and turning forge when pressed.
 - **Do** reserve forge orange for heat, action and focus, and hot spark for the moment something is hottest.
 - **Do** keep motion to one forge-in and a quiet idle (the cursor's hard-step blink is the one standing loop), and give every animated element a settled static state under reduced motion.
